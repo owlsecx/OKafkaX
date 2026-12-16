@@ -1,91 +1,103 @@
-# 🦉 OKafkaX
+<h1 align="center">🦉 OKafkaX</h1>
+
+<p align="center"><b>Offline Apache Kafka / ZooKeeper Configuration Auditor</b><br/>
+listeners · inter-broker auth · SASL · TLS · ACLs · KRaft · ZooKeeper · JAAS · secrets</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-ONetwork-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OScan-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OKafkaX** — Apache Kafka / ZooKeeper Configuration Auditor
+<p align="center">
+  <a href="https://github.com/owlsecx/OKafkaX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only clusters you own or are
+> explicitly permitted to assess.
 
 ## 📌 Overview
 
-OKafkaX is an offline Apache Kafka and ZooKeeper configuration auditor. It parses Java Properties, JAAS, and related unit/env files to review listeners, SASL, TLS, authorizers, ZooKeeper ACLs, and secret-at-rest posture. Findings include CWE and MITRE mapping with TXT/Markdown/JSON/CSV/SARIF export and CI severity gates.
+> 🔓 Fully open source (GNU GPL-3.0) · pure Python standard library · no runtime dependencies.
 
----
+OKafkaX audits an Apache Kafka / ZooKeeper deployment from its configuration on
+disk, strictly read-only. A Java-properties parser (`java.util.Properties#load`
+semantics) and a JAAS parser build listener, role and auth models, which are then
+checked for listener / network exposure, inter-broker and controller
+authentication, authorization (ACLs, `allow.everyone.if.no.acl.found`), SASL,
+TLS, secrets at rest, broker→ZooKeeper and KRaft quorum security, topic
+durability & resource limits, ZooKeeper server config, JAAS files, file
+permissions and JVM options (systemd units / env files). Findings map to a CWE
+and a MITRE ATT&CK technique, are scored into an A–F grade, and export as TXT /
+Markdown / JSON / CSV / SARIF.
+
+## 💭 Why I built this
+
+Kafka ships wide open: a `PLAINTEXT://0.0.0.0` listener, `security.inter.broker.
+protocol=PLAINTEXT`, no authorizer and `allow.everyone.if.no.acl.found=true` is
+an unauthenticated data pipeline on the network. The config is spread across
+`server.properties`, JAAS files and JVM options, so I wanted one offline tool
+that models listeners and auth across all of it, catches the KRaft/ZooKeeper
+pitfalls, and produces a graded report plus the hardened template.
 
 ## ✨ Features
 
-- Faithful `java.util.Properties` parser with continuations, escapes, duplicate-key tracking, and file:line origin
-- Role detection for ZooKeeper-mode broker, KRaft broker/controller, combined node, and ZooKeeper server
-- Listener, SASL (PLAIN/OAUTHBEARER/JAAS), TLS, inter-broker, and controller channel review
-- ZooKeeper auth providers, skipACL, 4lw whitelist, AdminServer, and quorum SASL/TLS checks
-- Secret-at-rest and JVM option review (JMX remote without auth); offline `--root` discovery
-- Export TXT / MD / JSON / CSV / SARIF; `--demo` self-test and `--fail-on` / `--min-severity` gates
+- **Listeners & exposure** — `PLAINTEXT` binds, advertised listeners, bind address
+- **Inter-broker / controller** auth protocol
+- **Authorization** — authorizer class, ACLs, `allow.everyone.if.no.acl.found`
+- **SASL** (PLAIN / SCRAM / GSSAPI / OAUTHBEARER) and **TLS** (client auth, protocols)
+- **Secrets at rest**, **broker→ZooKeeper** and **KRaft quorum** security
+- **Topics** — durability, replication, resource limits
+- **ZooKeeper server**, **JAAS files**, file permissions, **JVM options**
+- Java-properties & JAAS parsers, listener / role models
+- **Framework mapping** — CWE + MITRE ATT&CK, A–F grade
+- `--root`-aware discovery
+- **Exports** — TXT / Markdown / JSON / CSV / SARIF, `--fail-on` CI gate
+- **Hardened template** (`--template`), rule catalogue, **self-test** (`--demo`)
+- Interactive menu-driven TUI and a full non-interactive CLI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OKafkaX.git
+cd OKafkaX
+pip install .          # installs the `OKafkaX` command
+# or: python3 -m okafkax
+```
 
 ## 🚀 Usage
 
 ```bash
-./OKafkaX -c server.properties -z zoo.cfg --scan
-./OKafkaX --root /opt/kafka --json -o kafka.json --fail-on high
-./OKafkaX --demo --list-rules
-./OKafkaX --help
+OKafkaX                                          # interactive menu
+OKafkaX --demo                                   # insecure sample cluster
+OKafkaX --conf /etc/kafka/server.properties      # audit a broker config
+OKafkaX --jaas kafka_server_jaas.conf            # audit a JAAS file
+OKafkaX --zk /etc/zookeeper/zoo.cfg              # audit ZooKeeper
+OKafkaX --root ./rootfs --scan --format sarif -o out.sarif --fail-on high
+OKafkaX --template | --explain KFX-001 | --list-rules | --version
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`okafkax/`): `identity_constants`, `colour_design_system`,
+`banner`, `ui_primitives`, `config`, `finding_model`, `rule_catalogue`,
+`knowledge_base`, `path_helpers`, `java_properties`, `role_detection`,
+`listener_model`, `jaas_parser`, `secret_strength`, the check modules
+(`checks_listeners_broker`, `checks_sasl_tls`, `checks_secrets_zk`,
+`checks_topics_zk`, `checks_system`), `discovery`, `audit_scoring`, `rendering`,
+`exports`, `save_clipboard`, `demo_selftest`, `hardened_template`,
+`interactive_modules`, `main_menu`, `cli_non_interactive_mode` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OKafkaX --help   # watch every network call
-firejail --net=none ./OKafkaX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OKafkaX runtime config / output (written under ~/OKafkaX)
+/OKafkaX/
+
+# compiled binary
+OKafkaX
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "okafkax"
+version = "1.0"
+description = "Offline Apache Kafka / ZooKeeper configuration auditor — Java-properties & JAAS parsers build listener/role/auth models, then check listeners & exposure, inter-broker/controller auth, authorization, SASL, TLS, secrets at rest, ZooKeeper/KRaft security, topics, JVM options and permissions with CWE/ATT&CK, A–F grade and SARIF export"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["kafka", "zookeeper", "kraft", "sasl", "jaas", "broker", "audit", "sarif", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OKafkaX = "okafkax.entry_point:main"
+
+[tool.setuptools]
+packages = ["okafkax"]

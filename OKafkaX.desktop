@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OKafkaX
+GenericName=Offline Apache Kafka / ZooKeeper Config Auditor
+Comment=Offline Apache Kafka / ZooKeeper configuration auditor — listeners, inter-broker/controller auth, SASL, TLS, ACLs, KRaft, JAAS, secrets; CWE/ATT&CK, A–F grade & SARIF
+Exec=x-terminal-emulator -e bash -c "OKafkaX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OScan;
+Keywords=OKafkaX;owlsec;kafka;zookeeper;kraft;sasl;jaas;broker;audit;
+StartupNotify=true
