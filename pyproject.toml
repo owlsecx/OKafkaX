@@ -8,7 +8,7 @@ version = "1.0"
 description = "Offline Apache Kafka / ZooKeeper configuration auditor — Java-properties & JAAS parsers build listener/role/auth models, then check listeners & exposure, inter-broker/controller auth, authorization, SASL, TLS, secrets at rest, ZooKeeper/KRaft security, topics, JVM options and permissions with CWE/ATT&CK, A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["kafka", "zookeeper", "kraft", "sasl", "jaas", "broker", "audit", "sarif", "owlsec"]
 classifiers = [
