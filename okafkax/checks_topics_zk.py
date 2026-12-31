@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from typing import Any, Dict, List
 import re
 
@@ -151,7 +152,7 @@ def check_zookeeper(pf: PropsFile, jaas: List[JaasFile]) -> List[Dict[str, Any]]
     for p in pf.keys_like(r"^ssl\.(quorum\.)?(keyStore|trustStore)\.location$"):
         loc = p.value
         rp = pf.ctx.real(loc, pf.path.parent)
-        if not rp.exists():
+        if not path_exists(rp):
             f.append(finding("KFX-045", file=d, line=p.line, evidence=p.key + "=" + loc))
         elif CONFIG.get("check_perms", True) and "keyStore" in p.key and is_world_readable(rp):
             f.append(finding("KFX-046", file=d, line=p.line, evidence=loc + " mode " + mode_str(rp)))
@@ -204,7 +205,7 @@ def check_jaas(j: JaasFile) -> List[Dict[str, Any]]:
             kt_path = m.options.get("keyTab")
             if kt_path and CONFIG.get("check_perms", True):
                 rp = j.ctx.real(kt_path, j.path.parent if j.path else None)
-                if rp.exists() and (is_world_readable(rp) or is_group_readable(rp)):
+                if path_exists(rp) and (is_world_readable(rp) or is_group_readable(rp)):
                     f.append(finding("KFX-116", file=d, line=m.line, evidence=kt_path + " mode " + mode_str(rp),
                                      severity="high" if is_world_readable(rp) else "medium"))
             if m.options.get("debug", "").lower() == "true":

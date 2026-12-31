@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import re
@@ -195,7 +196,7 @@ def audit_targets(props: List[Path], ctx: Ctx, zk: Optional[List[Path]] = None,
             if CONFIG.get("follow_jaas", True):
                 for ln in links:
                     rp = ctx.real(ln, sp.parent)
-                    if rp.is_file() and rp not in jaas_paths:
+                    if path_is_file(rp) and rp not in jaas_paths:
                         jaas_paths.append(rp)
     # a props path that is actually JAAS goes to the JAAS list
     plain_props: List[Path] = []

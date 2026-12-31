@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from typing import Any, Dict, List
 import re
 
@@ -120,7 +121,7 @@ def _check_store(pf: PropsFile, key: str, ctx: Ctx) -> List[Dict[str, Any]]:
     if not loc or is_externalised(loc):
         return f
     rp = ctx.real(loc, pf.path.parent)
-    if not rp.exists():
+    if not path_exists(rp):
         f.append(finding("KFX-045", file=pf.display, line=pf.line(key), evidence=key + "=" + loc))
         return f
     if CONFIG.get("check_perms", True) and "keystore" in key.lower() and is_world_readable(rp):

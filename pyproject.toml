@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "okafkax"
-version = "1.0"
+version = "2.0.0"
 description = "Offline Apache Kafka / ZooKeeper configuration auditor — Java-properties & JAAS parsers build listener/role/auth models, then check listeners & exposure, inter-broker/controller auth, authorization, SASL, TLS, secrets at rest, ZooKeeper/KRaft security, topics, JVM options and permissions with CWE/ATT&CK, A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"

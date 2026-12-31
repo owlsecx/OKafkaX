@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 import difflib
@@ -90,7 +91,7 @@ def service_files(ctx: Ctx) -> List[Path]:
     for g in _UNIT_GLOBS:
         for p in sorted(glob.glob(str(base / g))):
             pp = Path(p)
-            if pp.is_file() and pp not in out:
+            if path_is_file(pp) and pp not in out:
                 out.append(pp)
     return out
 
