@@ -19,7 +19,7 @@ listeners · inter-broker auth · SASL · TLS · ACLs · KRaft · ZooKeeper · J
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only clusters you own or are
+> ⚠️ **AUTHORISED USE ONLY** Audit only clusters you own or are
 > explicitly permitted to assess.
 
 ## 📌 Overview
